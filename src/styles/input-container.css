@@ -1,0 +1,238 @@
+.edit-logo {
+  max-width: 35px;
+  width: 100%;
+  height: 35px;
+  background-color: steelblue;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  position: absolute;
+  right: 20px;
+  top: 20px;
+}
+.edit-logo span {
+  max-width: 22px;
+  height: 22px;
+}
+.input-container {
+  margin-top: 30px;
+  position: relative;
+}
+.personal-info-template {
+  display: flex;
+  flex-direction: column;
+  background-color: #eee;
+  border-radius: 17px;
+  padding: 30px 25px;
+  gap: 20px;
+  position: relative;
+  cursor: pointer;
+}
+.your-name,
+.personal-para {
+  color: #aaa;
+}
+.your-name,
+.para {
+  font-size: 1.2rem;
+  font-weight: bold;
+  font-family: poppins;
+}
+.personal-para {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.1rem;
+  font-family: 'Playfair';
+}
+.personal-para span {
+  max-width: 20px;
+  height: 20px;
+}
+
+.template,
+.template,
+.template,
+.template {
+  margin-top: 15px;
+  background-color: #eee;
+  border-radius: 17px;
+  padding: 30px 20px 15px;
+  display: grid;
+  grid-template-rows: 10px 0fr;
+  gap: 17px;
+  transition: grid-template-rows 300ms ease-in-out;
+  cursor: pointer;
+}
+.skills {
+  margin-top: 15px;
+  background-color: #eee;
+  border-radius: 17px;
+  padding: 30px 20px;
+  display: flex;
+  cursor: pointer;
+}
+.template.grid {
+  grid-template-rows: 40px 1fr;
+}
+.template.grid > div > .arrow-down {
+  rotate: 180deg;
+  transition: rotate 300ms ease-in-out;
+}
+.template > div:first-of-type {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.template > .entry-container {
+  overflow: hidden;
+}
+.entry-container {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.entry {
+  padding: 15px 12px;
+  border-radius: 12px;
+  background-color: #ccc;
+  font-weight: 900;
+  font-size: 1.1rem;
+  font-family: 'Playfair';
+}
+
+.entry-btn {
+  max-width: 25%;
+  width: 100%;
+  padding: 7px 5px;
+  margin-bottom: 8px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 10px;
+  outline: 1px solid silver;
+  border: none;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+.img-span {
+  max-width: 30px;
+  height: 30px;
+}
+.arrow-down {
+  max-width: 14px;
+  height: 14px;
+}
+
+.edit-container {
+  margin-top: 30px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+}
+
+.edit-personal-details {
+  background-color: #eee;
+  border-radius: 17px;
+  padding: 20px;
+}
+.edit-personal-details h2 {
+  font-family: poppins;
+}
+
+.edit-container form {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.form-field > label,
+.form > label,
+.description {
+  font-weight: bold;
+  font-family: 'Playfair';
+  font-size: 1.1rem;
+}
+.form-field > input {
+  border-radius: 10px;
+  height: 50px;
+  border: none;
+  background-color: #ddd;
+  padding-inline: 10px;
+  font-size: 0.95rem;
+}
+
+.done-btn-container {
+  max-width: 100%;
+  background-color: #eee;
+  display: flex;
+  justify-content: center;
+  padding: 15px;
+  border-radius: 17px;
+  position: sticky;
+  bottom: 2px;
+}
+
+.done-btn {
+  width: 50%;
+  height: 50px;
+  padding: 5px 15px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  background-color: #777;
+  color: #fff;
+  font-size: 1.1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.done-btn > span {
+  max-width: 20px;
+  height: 20px;
+}
+
+/*profile*/
+
+.edit-profile > h2 {
+  font-family: poppins;
+}
+.edit-profile,
+.edit-professional-experience {
+  background-color: #eee;
+  border-radius: 17px;
+  padding: 25px;
+}
+.description-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.description-container > textarea {
+  max-width: 100%;
+  min-height: 80px;
+  border-radius: 12px;
+  padding: 20px;
+  font-family: Poppins;
+  font-size: 1rem;
+  outline: none;
+}
+.profile-container {
+  padding-bottom: 200px;
+}
