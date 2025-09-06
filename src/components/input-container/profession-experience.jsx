@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import checkmarkSvg from '../../assets/icons/checkmark.svg';
+import { icons } from '../../assets/icons/icons';
 
 const inputFields = [
   {
@@ -43,14 +42,23 @@ function ProfessionalExperience({
   setIsEditing,
   professionalExperience,
   setProfessionalExperience,
+  activeJobId,
+  onDelete,
 }) {
   console.log(professionalExperience);
 
-  const handleInputChange = (e) => {
-    const newProfessionalExperience = {
-      ...professionalExperience,
-      [e.target.name]: e.target.value,
-    };
+  const activeJob = professionalExperience.find((job) => {
+    return job.id === activeJobId;
+  });
+
+  const handleInputChange = (e, jobId) => {
+    const newProfessionalExperience = professionalExperience.map((p) => {
+      if (p.id === jobId) {
+        return { ...p, [e.target.name]: e.target.value };
+      } else {
+        return p;
+      }
+    });
     setProfessionalExperience(newProfessionalExperience);
   };
 
@@ -66,9 +74,9 @@ function ProfessionalExperience({
                 type={field.type}
                 id={field.name}
                 name={field.name}
-                value={professionalExperience[field.name]}
+                value={activeJob[field.name]}
                 placeholder={field.placeHolder}
-                onChange={handleInputChange}
+                onChange={(e) => handleInputChange(e, activeJob.id)}
                 autoComplete={field.autoComplete}
               />
             </div>
@@ -79,18 +87,26 @@ function ProfessionalExperience({
             </label>
             <textarea
               type="textArea"
-              value={professionalExperience.description}
-              onChange={handleInputChange}
+              name="description"
+              value={activeJob.description}
+              onChange={(e) => handleInputChange(e, activeJob.id)}
               id="description"
               placeholder="Describe your role and achievements"
             />
           </div>
+          <button
+            type="button"
+            className="delete-btn"
+            onClick={() => onDelete(activeJob.id)}
+          >
+            <img src={icons.trash} alt="delete icon" />
+          </button>
         </form>
       </div>
       <div className="done-btn-container">
         <button className="done-btn" onClick={() => setIsEditing(false)}>
           <span>
-            <img src={checkmarkSvg} alt="checkmark logo" />
+            <img src={icons.checkmark} alt="checkmark icon" />
           </span>
           Done
         </button>

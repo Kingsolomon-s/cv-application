@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import checkmarkSvg from '../../assets/icons/checkmark.svg';
+import { icons } from '../../assets/icons/icons';
 
 const inputFields = [
   {
@@ -53,23 +52,13 @@ const inputFields = [
   },
 ];
 
-function PersonalInformation({ setIsEditing }) {
-  const [personalInfo, setPersonalInfo] = useState({
-    fullName: '',
-    professionalTitle: '',
-    email: '',
-    phone: '',
-    location: '',
-    linkedIn: '',
-    github: '',
-  });
-
+function PersonalInformation({ setIsEditing, personalData, setPersonalData }) {
   const handleInputChange = (e) => {
-    const newPersonalInfo = {
-      ...personalInfo,
+    const newPersonalData = {
+      ...personalData,
       [e.target.name]: e.target.value,
     };
-    setPersonalInfo(newPersonalInfo);
+    setPersonalData(newPersonalData);
   };
 
   return (
@@ -84,7 +73,7 @@ function PersonalInformation({ setIsEditing }) {
                 type={field.type}
                 id={field.name}
                 name={field.name}
-                value={personalInfo[field.name]}
+                value={personalData[field.name]}
                 placeholder={field.placeHolder}
                 onChange={handleInputChange}
                 autoComplete={field.autoComplete}
@@ -96,7 +85,7 @@ function PersonalInformation({ setIsEditing }) {
       <div className="done-btn-container">
         <button className="done-btn" onClick={() => setIsEditing(false)}>
           <span>
-            <img src={checkmarkSvg} alt="checkmark logo" />
+            <img src={icons.checkmark} alt="checkmark logo" />
           </span>
           Done
         </button>

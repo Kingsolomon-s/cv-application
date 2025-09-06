@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import checkmarkSvg from '../../assets/icons/checkmark.svg';
+import { icons } from '../../assets/icons/icons';
 
 const inputFields = [
   {
@@ -32,17 +31,10 @@ const inputFields = [
   },
 ];
 
-function Skills({ setIsEditing }) {
-  const [skillsInput, setSkillsInput] = useState({
-    technologies: '',
-    tools: '',
-    softSkills: '',
-    interest: '',
-  });
-
+function Skills({ setIsEditing, skillsData, setSkillsData }) {
   const handleInputChange = (e) => {
-    const newSkillsInput = { ...skillsInput, [e.target.name]: e.target.value };
-    setSkillsInput(newSkillsInput);
+    const newSkillsData = { ...skillsData, [e.target.name]: e.target.value };
+    setSkillsData(newSkillsData);
   };
 
   return (
@@ -57,7 +49,7 @@ function Skills({ setIsEditing }) {
                 type={field.type}
                 id={field.name}
                 name={field.name}
-                value={skillsInput[field.name]}
+                value={skillsData[field.name]}
                 placeholder={field.placeHolder}
                 onChange={handleInputChange}
                 autoComplete={field.autoComplete}
@@ -69,7 +61,7 @@ function Skills({ setIsEditing }) {
       <div className="done-btn-container">
         <button className="done-btn" onClick={() => setIsEditing(false)}>
           <span>
-            <img src={checkmarkSvg} alt="checkmark logo" />
+            <img src={icons.checkmark} alt="checkmark logo" />
           </span>
           Done
         </button>

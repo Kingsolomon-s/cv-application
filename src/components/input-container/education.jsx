@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import checkmarkSvg from '../../assets/icons/checkmark.svg';
+import { icons } from '../../assets/icons/icons';
 
 const inputFields = [
   {
@@ -39,22 +38,27 @@ const inputFields = [
   },
 ];
 
-function Education({ setIsEditing }) {
-  const [educationInput, setEducationInput] = useState({
-    school: '',
-    degree: '',
-    startDate: '',
-    endDate: '',
-    location: '',
-    description: '',
+function Education({
+  setIsEditing,
+  educationData,
+  setEducationData,
+  activeEducationId,
+  onDelete,
+}) {
+  console.log(educationData);
+
+  const activeEducationData = educationData.find((data) => {
+    return data.id === activeEducationId;
   });
-  console.log(educationInput);
-  const handleInputChange = (e) => {
-    const newEducationInput = {
-      ...educationInput,
-      [e.target.name]: e.target.value,
-    };
-    setEducationInput(newEducationInput);
+  const handleInputChange = (e, dataId) => {
+    const newEducationData = educationData.map((d) => {
+      if (d.id === dataId) {
+        return { ...d, [e.target.name]: e.target.value };
+      } else {
+        return d;
+      }
+    });
+    setEducationData(newEducationData);
   };
 
   return (
@@ -69,9 +73,9 @@ function Education({ setIsEditing }) {
                 type={field.type}
                 id={field.name}
                 name={field.name}
-                value={educationInput[field.name]}
+                value={activeEducationData[field.name]}
                 placeholder={field.placeHolder}
-                onChange={handleInputChange}
+                onChange={(e) => handleInputChange(e, activeEducationData.id)}
                 autoComplete={field.autoComplete}
               />
             </div>
@@ -82,18 +86,26 @@ function Education({ setIsEditing }) {
             </label>
             <textarea
               type="textArea"
-              value={educationInput.description}
-              onChange={handleInputChange}
+              name="description"
+              value={activeEducationData.description}
+              onChange={(e) => handleInputChange(e, activeEducationData.id)}
               id="description"
               placeholder="e.g. Relevant coursework, honors, activities"
             />
           </div>
+          <button
+            type="button"
+            className="delete-btn"
+            onClick={() => onDelete(activeEducationData.id)}
+          >
+            <img src={icons.trash} alt="delete icon" />
+          </button>
         </form>
       </div>
       <div className="done-btn-container">
         <button className="done-btn" onClick={() => setIsEditing(false)}>
           <span>
-            <img src={checkmarkSvg} alt="checkmark logo" />
+            <img src={icons.checkmark} alt="checkmark logo" />
           </span>
           Done
         </button>

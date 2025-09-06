@@ -1,11 +1,8 @@
-import { useState } from 'react';
-import checkmarkSvg from '../../assets/icons/checkmark.svg';
+import { icons } from '../../assets/icons/icons';
 
-function Profile({ setIsEditing }) {
-  const [textarea, setTextarea] = useState('');
-
+function Profile({ setIsEditing, profileData, setProfileData }) {
   const handleTextareaChange = (e) => {
-    setTextarea(e.target.value);
+    setProfileData(e.target.value);
   };
   return (
     <div className="edit-container profile-container">
@@ -18,7 +15,7 @@ function Profile({ setIsEditing }) {
             </label>
             <textarea
               type="textArea"
-              value={textarea}
+              value={profileData}
               onChange={handleTextareaChange}
               id="profile"
               placeholder="Write a professional summary or objective statement that highlights your key qualifications and career goals..."
@@ -29,7 +26,7 @@ function Profile({ setIsEditing }) {
       <div className="done-btn-container">
         <button className="done-btn" onClick={() => setIsEditing(false)}>
           <span>
-            <img src={checkmarkSvg} alt="checkmark logo" />
+            <img src={icons.checkmark} alt="checkmark logo" />
           </span>
           Done
         </button>

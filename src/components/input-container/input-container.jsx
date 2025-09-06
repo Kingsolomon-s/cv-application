@@ -6,104 +6,152 @@ import ProfessionalExperience from './profession-experience';
 import Profile from './profile';
 import Projects from './projects';
 import Skills from './skills';
+import Template from './template';
+import { icons } from '../../assets/icons/icons';
 
-import emailSvg from '../../assets/icons/email.svg';
-import phoneSvg from '../../assets/icons/phone.svg';
-import addressSvg from '../../assets/icons/location.svg';
-import editSvg from '../../assets/icons/edit.svg';
-import proSvg from '../../assets/icons/pro.svg';
-import arrowDown from '../../assets/icons/arrow-down.svg';
-import profileSvg from '../../assets/icons/profile.svg';
-import educationSvg from '../../assets/icons/education.svg';
-import skillSvg from '../../assets/icons/skill.svg';
-import addSvg from '../../assets/icons/add.svg';
-import projectSvg from '../../assets/icons/project.svg';
-
-function Template({
-  svg,
-  spanPara,
-  overview,
-  isActive,
-  onShow,
-  onEdit,
-  onAdd,
+function InputContainer({
+  personal,
+  profile,
+  professional,
+  projects,
+  education,
+  skills,
+  createProfessionData,
+  createProjectData,
+  createEducationData,
 }) {
-  return (
-    <div className={isActive ? 'template grid' : 'template'} onClick={onShow}>
-      <div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-          <span className="img-span">
-            <img src={svg} alt="Professional logo" />
-          </span>
-          <span className="para">{spanPara}</span>
-        </div>
-        <span className="arrow-down">
-          <img src={arrowDown} alt="arrow down logo" />
-        </span>
-      </div>
-      <div className="entry-container">
-        <div className="entry" onClick={onEdit}>
-          {overview || 'New Entry'}
-        </div>
-
-        <button className="entry-btn" onClick={onAdd}>
-          <span style={{ maxWidth: '25px', height: '25px' }}>
-            <img src={addSvg} alt="add logo" />
-          </span>
-          Add Entry
-        </button>
-      </div>
-    </div>
-  );
-}
-
-const initialProfessionData = {
-  jobTitle: '',
-  employer: '',
-  startDate: '',
-  endDate: '',
-  location: '',
-  description: '',
-};
-
-function InputContainer() {
-  const [activeIndex, setActiveIndex] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
+  const [activeEdit, setActiveEdit] = useState({
+    section: null,
+    entryId: null,
+  });
 
-  const [professionalExperience, setProfessionalExperience] = useState(
-    initialProfessionData
-  );
+  const { personalData, setPersonalData } = personal;
+  const { profileData, setProfileData } = profile;
+  const { professionalData, setProfessionalData } = professional;
+  const { projectData, setProjectData } = projects;
+  const { educationData, setEducationData } = education;
+  const { skillsData, setSkillsData } = skills;
 
-  const handleEditingClick = (index) => {
-    setActiveIndex(index);
+  const handleEditingClick = (section, dataId) => {
     setIsEditing(true);
+    setActiveEdit({ section, entryId: dataId });
   };
 
-  const handleAddEntry = (index) => {
-    handleEditingClick(index);
-    const newData = { ...professionalExperience, jobTitle: '' };
-    setProfessionalExperience(newData);
+  const handleAddEntry = (section, newData) => {
+    let updated;
+    if (section === 2) {
+      updated = [...professionalData, newData];
+      setProfessionalData(updated);
+    } else if (section === 3) {
+      updated = [...projectData, newData];
+      setProjectData(updated);
+    } else if (section === 4) {
+      updated = [...educationData, newData];
+      setEducationData(updated);
+    }
+
+    handleEditingClick(section, newData.id);
+  };
+
+  const handleDeleteEntry = (section, dataId) => {
+    let updated;
+    if (section === 2) {
+      updated = professionalData.filter((item) => item.id !== dataId);
+      setProfessionalData(updated);
+    } else if (section === 3) {
+      updated = projectData.filter((item) => item.id !== dataId);
+      setProjectData(updated);
+    } else if (section === 4) {
+      updated = educationData.filter((item) => item.id !== dataId);
+      setEducationData(updated);
+    }
+
+    if (activeEdit.section === section && activeEdit.entryId === dataId) {
+      setIsEditing(false);
+      setActiveEdit({ section: null, entryId: null });
+    }
+  };
+
+  const handleDeleteClick = (section, dataId) => {
+    const confirmDelete = window.confirm(
+      'Are you sure you want to delete this entry?'
+    );
+    if (confirmDelete) {
+      handleDeleteEntry(section, dataId);
+    }
   };
 
   let editedCard;
-  if (activeIndex === 0) {
-    editedCard = <PersonalInformation setIsEditing={setIsEditing} />;
-  } else if (activeIndex === 1) {
-    editedCard = <Profile setIsEditing={setIsEditing} />;
-  } else if (activeIndex === 2) {
-    editedCard = (
-      <ProfessionalExperience
-        setIsEditing={setIsEditing}
-        professionalExperience={professionalExperience}
-        setProfessionalExperience={setProfessionalExperience}
-      />
-    );
-  } else if (activeIndex === 3) {
-    editedCard = <Projects setIsEditing={setIsEditing} />;
-  } else if (activeIndex === 4) {
-    editedCard = <Education setIsEditing={setIsEditing} />;
-  } else if (activeIndex === 5) {
-    editedCard = <Skills setIsEditing={setIsEditing} />;
+  switch (activeEdit.section) {
+    case 0:
+      editedCard = (
+        <PersonalInformation
+          setIsEditing={setIsEditing}
+          personalData={personalData}
+          setPersonalData={setPersonalData}
+        />
+      );
+      break;
+
+    case 1:
+      editedCard = (
+        <Profile
+          setIsEditing={setIsEditing}
+          profileData={profileData}
+          setProfileData={setProfileData}
+        />
+      );
+      break;
+
+    case 2:
+      editedCard = (
+        <ProfessionalExperience
+          setIsEditing={setIsEditing}
+          professionalExperience={professionalData}
+          setProfessionalExperience={setProfessionalData}
+          activeJobId={activeEdit.entryId}
+          onDelete={(dataId) => handleDeleteClick(2, dataId)}
+        />
+      );
+      break;
+
+    case 3:
+      editedCard = (
+        <Projects
+          setIsEditing={setIsEditing}
+          projectData={projectData}
+          setProjectData={setProjectData}
+          activeProjectId={activeEdit.entryId}
+          onDelete={(dataId) => handleDeleteClick(3, dataId)}
+        />
+      );
+      break;
+
+    case 4:
+      editedCard = (
+        <Education
+          setIsEditing={setIsEditing}
+          educationData={educationData}
+          setEducationData={setEducationData}
+          activeEducationId={activeEdit.entryId}
+          onDelete={(dataId) => handleDeleteClick(4, dataId)}
+        />
+      );
+      break;
+
+    case 5:
+      editedCard = (
+        <Skills
+          setIsEditing={setIsEditing}
+          skillsData={skillsData}
+          setSkillsData={setSkillsData}
+        />
+      );
+      break;
+
+    default:
+      editedCard = null;
   }
 
   return (
@@ -114,71 +162,76 @@ function InputContainer() {
         <>
           <div
             className="personal-info-template"
-            onClick={() => handleEditingClick(0)}
+            onClick={() => handleEditingClick(0, null)}
           >
-            <p className="your-name">Your name</p>
+            <p className="your-name">{personalData.fullName || 'Your Name'}</p>
             <p className="personal-para">
               <span>
-                <img src={emailSvg} alt="email logo" />
+                <img src={icons.email} alt="email logo" />
               </span>
-              Email
+              {personalData.email || 'Email'}
             </p>
             <p className="personal-para">
               <span>
-                <img src={phoneSvg} alt="Phone logo" />
+                <img src={icons.phone} alt="Phone logo" />
               </span>
-              Phone
+              {personalData.phone || 'Phone'}
             </p>
             <p className="personal-para">
               <span>
-                <img src={addressSvg} alt="Location logo" />
+                <img src={icons.location} alt="Location logo" />
               </span>
               Address
             </p>
             <div className="edit-logo">
               <span>
-                <img src={editSvg} alt="edit logo" />
+                <img src={icons.edit} alt="edit logo" />
               </span>
             </div>
           </div>
 
-          <Template
-            svg={profileSvg}
-            spanPara="Profile"
-            isActive={activeIndex === 1}
-            onShow={() => setActiveIndex(1)}
-            onEdit={() => handleEditingClick(1)}
-          />
-
-          <Template
-            svg={proSvg}
-            spanPara="Professional Experience"
-            overview={professionalExperience.jobTitle}
-            isActive={activeIndex === 2}
-            onShow={() => setActiveIndex(2)}
-            onEdit={() => handleEditingClick(2)}
-            onAdd={() => handleAddEntry(2)}
-          />
-
-          <Template
-            svg={projectSvg}
-            spanPara="Projects"
-            isActive={activeIndex === 3}
-            onShow={() => setActiveIndex(3)}
-            onEdit={() => handleEditingClick(3)}
-          />
-
-          <Template
-            svg={educationSvg}
-            spanPara="Education"
-            isActive={activeIndex === 4}
-            onShow={() => setActiveIndex(4)}
-            onEdit={() => handleEditingClick(4)}
-          />
-          <div className="skills" onClick={() => handleEditingClick(5)}>
+          <div className="profile" onClick={() => handleEditingClick(1, null)}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
               <span className="img-span">
-                <img src={skillSvg} alt="Skill logo" />
+                <img src={icons.profile} alt="Profile Logo" />
+              </span>
+              <span className="para">Profile</span>
+            </div>
+          </div>
+
+          <Template
+            svg={icons.pro}
+            spanPara="Professional Experience"
+            data={professionalData}
+            isActive={activeEdit.section === 2}
+            onShow={() => setActiveEdit({ section: 2, entryId: null })}
+            onEdit={(dataId) => handleEditingClick(2, dataId)}
+            onAdd={() => handleAddEntry(2, createProfessionData())}
+          />
+
+          <Template
+            svg={icons.project}
+            spanPara="Projects"
+            data={projectData}
+            isActive={activeEdit.section === 3}
+            onShow={() => setActiveEdit({ section: 3, entryId: null })}
+            onEdit={(dataId) => handleEditingClick(3, dataId)}
+            onAdd={() => handleAddEntry(3, createProjectData())}
+          />
+
+          <Template
+            svg={icons.education}
+            spanPara="Education"
+            data={educationData}
+            isActive={activeEdit.section === 4}
+            onShow={() => setActiveEdit({ section: 4, entryId: null })}
+            onEdit={(dataId) => handleEditingClick(4, dataId)}
+            onAdd={() => handleAddEntry(4, createEducationData())}
+          />
+          <div className="skills" onClick={() => handleEditingClick(5, null)}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+              <span className="img-span">
+                <img src={icons.skill} alt="Skill logo" />
               </span>
               <span className="para">Skills</span>
             </div>
@@ -187,12 +240,6 @@ function InputContainer() {
       )}
     </div>
   );
-  // return <PersonalInformation />;
-  // return <Profile />;
-  // return <ProfessionalExperience />;
-  // return <Projects />;
-  // return <Education />;
-  // return <Skills />;
 }
 
 export default InputContainer;

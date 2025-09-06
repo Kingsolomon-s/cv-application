@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import checkmarkSvg from '../../assets/icons/checkmark.svg';
+import { icons } from '../../assets/icons/icons';
 
 const inputFields = [
   {
@@ -32,19 +31,28 @@ const inputFields = [
   },
 ];
 
-function Projects({ setIsEditing }) {
-  const [project, setProject] = useState({
-    projectTitle: '',
-    subTitle: '',
-    startDate: '',
-    endDate: '',
-    description: '',
-  });
-  console.log(project);
+function Projects({
+  setIsEditing,
+  projectData,
+  setProjectData,
+  activeProjectId,
+  onDelete,
+}) {
+  console.log(projectData);
 
-  const handleInputChange = (e) => {
-    const newProject = { ...project, [e.target.name]: e.target.value };
-    setProject(newProject);
+  const activeProject = projectData.find((data) => {
+    return data.id === activeProjectId;
+  });
+
+  const handleInputChange = (e, dataId) => {
+    const newProjectData = projectData.map((d) => {
+      if (d.id === dataId) {
+        return { ...d, [e.target.name]: e.target.value };
+      } else {
+        return d;
+      }
+    });
+    setProjectData(newProjectData);
   };
 
   return (
@@ -59,9 +67,9 @@ function Projects({ setIsEditing }) {
                 type={field.type}
                 id={field.name}
                 name={field.name}
-                value={project[field.name]}
+                value={activeProject[field.name]}
                 placeholder={field.placeHolder}
-                onChange={handleInputChange}
+                onChange={(e) => handleInputChange(e, activeProject.id)}
                 autoComplete={field.autoComplete}
               />
             </div>
@@ -72,18 +80,26 @@ function Projects({ setIsEditing }) {
             </label>
             <textarea
               type="textArea"
-              value={project.description}
-              onChange={handleInputChange}
+              name="description"
+              value={activeProject.description}
+              onChange={(e) => handleInputChange(e, activeProject.id)}
               id="description"
               placeholder="Describe your role and achievements"
             />
           </div>
+          <button
+            type="button"
+            className="delete-btn"
+            onClick={() => onDelete(activeProject.id)}
+          >
+            <img src={icons.trash} alt="delete icon" />
+          </button>
         </form>
       </div>
       <div className="done-btn-container">
         <button className="done-btn" onClick={() => setIsEditing(false)}>
           <span>
-            <img src={checkmarkSvg} alt="checkmark logo" />
+            <img src={icons.checkmark} alt="checkmark logo" />
           </span>
           Done
         </button>
