@@ -10,10 +10,8 @@ body {
 }
 
 #root {
-  /* background-color: #777; */
-  width: clamp(16rem, 95%, 70rem);
+  max-width: clamp(16rem, 95%, 80rem);
   margin-inline: auto;
-
   padding-bottom: 20px;
   position: relative;
 }
